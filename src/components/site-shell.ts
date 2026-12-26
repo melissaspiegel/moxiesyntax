@@ -29,7 +29,7 @@ class MoxieFooter extends LitElement {
   protected createRenderRoot(){return this;}
   protected render(){return html`<footer class="site-footer"><div class="site-shell footer-inner">
     <div>© ${new Date().getFullYear()} Melissa R. Spiegel <small> · MoxieSyntax</small></div>
-    <nav class="footer-links" aria-label="Footer navigation"><a href="https://github.com/melissaspiegel">GitHub</a><a href="https://www.linkedin.com/in/melissaspiegel/">LinkedIn</a><a href="https://medium.com/@melissarspiegel">Medium</a><a href="/documentation/">Docs</a></nav>
+    <nav class="footer-links" aria-label="Footer navigation"><button type="button" class="btn btn-link">Link</button><a href="https://github.com/melissaspiegel">GitHub</a><a href="https://www.linkedin.com/in/melissaspiegel/">LinkedIn</a><a href="https://medium.com/@melissarspiegel">Medium</a><a href="/documentation/">Docs</a></nav>
   </div></footer>`;}
 }
 customElements.define('moxie-header',MoxieHeader);

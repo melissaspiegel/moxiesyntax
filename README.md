@@ -12,6 +12,11 @@ Requirements: Node.js 24 (Node 26 should also work) and pnpm 11.25.0. The projec
 cd moxiesyntax
 pnpm install --frozen-lockfile
 pnpm dev
+
+
+pnpm approve-builds esbuild
+pnpm install
+pnpm dev
 ```
 
 Open the URL printed by Vite, normally http://localhost:5173. No .env file is necessary to run or deploy.
