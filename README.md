@@ -104,7 +104,3 @@ Choose public vs private intentionally after reviewing your portfolio, exported 
 6. Wait for Vercel to show valid configuration and HTTPS. Verify both URLs before canceling your old hosting plan. Keep local WordPress and a tested full backup.
 
 No DNS change, GitHub repository creation, or deployment occurs automatically when you unzip this archive.
-
-## 7. Before going live
-
-Review the biographical details, job history, claims about your work and project statuses (adapted from the earlier preview, not independently verified). Confirm you are comfortable publishing your contact email. The site contains no employer source code or internal data. CPACC is described as previously earned, not an active credential. Replace the journal snapshot with your own actual public content when ready. Check all external links and review Vercel terms/plan eligibility if you use the site commercially.
