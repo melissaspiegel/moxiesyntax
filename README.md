@@ -1,106 +1,123 @@
-# MoxieSyntax
 
-Personal portfolio of Melissa R. Spiegel. A static, multi-page Vite site built with Lit, MDUI and Bootstrap's grid. **No WordPress hosting, database, or PHP service is required in production.**
+<div align="center">
 
-The original charcoal/lime portfolio styling and PDF Studio artwork have been adapted from the earlier Spiegel homepage package. MoxieSyntax is intentionally a subtle site brand; Melissa is the primary identity.
+# ⚡ MoxieSyntax
 
-## 1. Get started on your Mac
+**Engineering with purpose. Building with moxie.**
 
-Requirements: Node.js 24 (Node 26 should also work) and pnpm 11.25.0. The project contains a lockfile and a package manager version.
+A frontend engineering portfolio and technical playground 
+focused on accessible interfaces, modern web architecture, 
+developer tools, and open-source software.
 
-```bash
-cd moxiesyntax
-pnpm install --frozen-lockfile
-pnpm dev
+[![Website](https://img.shields.io/badge/Website-moxiesyntax.com-14b8a6?style=for-the-badge)](https://moxiesyntax.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Melissa_Spiegel-181717?style=for-the-badge&logo=github)](https://github.com/melissaspiegel)
 
+[![Lit](https://img.shields.io/badge/Lit-Web_Components-324fff?logo=lit&logoColor=white)](https://lit.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![MDUI](https://img.shields.io/badge/MDUI-Material_Design-6c4df4)](https://www.mdui.org)
+[![WordPress](https://img.shields.io/badge/WordPress-Headless-21759b?logo=wordpress)](https://wordpress.org)
+[![pnpm](https://img.shields.io/badge/pnpm-f69220?logo=pnpm&logoColor=white)](https://pnpm.io)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployment-black?logo=vercel)](https://vercel.com)
+[![Accessibility](https://img.shields.io/badge/Accessibility-A11y-008577)](https://www.w3.org/WAI/)
 
-pnpm approve-builds esbuild
+[Explore MoxieSyntax](https://moxiesyntax.com)
+
+</div>
+
+## 👋 About
+
+MoxieSyntax is the personal engineering platform of 
+Melissa Spiegel, a software engineer passionate about 
+frontend architecture, accessibility, component-driven 
+development, and building meaningful software.
+
+This project explores how modern web technologies can 
+deliver maintainable, performant, and inclusive digital 
+experiences.
+
+## ✨ Focus Areas
+
+- 🧩 Reusable Web Components with Lit
+- 🎨 Design systems and Material Design
+- ♿ Digital accessibility and inclusive development
+- ⚡ Frontend performance optimization
+- 🧪 Automated testing and quality engineering
+- 📝 Technical documentation and engineering articles
+- 🛠️ Open-source developer tools
+- 🤖 AI-powered engineering workflows
+
+## 🚀 Project Showcase
+
+| Project | Description |
+| --- | --- |
+| Resume Studio | Browser-based resume builder and editor |
+| Spiegel PDF Studio | PDF editing and document manipulation |
+| MoxieSyntax UI | Component and design system experiments |
+| Accessibility Lab | Accessibility techniques and testing |
+| Daily Diff | Git-based developer standup automation |
+
+## 🏗️ Proposed Architecture
+
+MoxieSyntax combines a modern static frontend with a 
+decoupled content management workflow.
+
+- **WordPress** — content authoring and management
+- **WordPress REST API** — structured content extraction
+- **Lit** — reusable frontend components
+- **TypeScript** — type-safe application architecture
+- **MDUI** — Material Design components
+- **Vite** — frontend tooling and production builds
+- **Vercel** — static deployment and delivery
+
+## 🚀 Getting Started
+
+```sh
 pnpm install
 pnpm dev
-```
-
-Open the URL printed by Vite, normally http://localhost:5173. No .env file is necessary to run or deploy.
-
-If you need the pinned package manager version, use `npm install -g pnpm@11.25.0`.
-
-## 2. Pages and files
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Full portfolio: projects, experience, expertise, about and contact |
-| `ui-gallery/index.html` | MDUI demo gallery with scoped theme generator and light/dark controls |
-| `blog/index.html` | Engineering journal, backed by exported public post JSON |
-| `documentation/index.html` | Component documentation and examples |
-| `src/components/site-shell.ts` | Shared header, mobile navigation and footer |
-| `src/components/gallery.ts` | Interactive MDUI component playground |
-| `src/components/journal.ts` | Safe text-only journal rendering |
-| `src/styles/global.css` | Shared design tokens, header/footer and layout |
-| `src/styles/portfolio.css` | Original portfolio styling |
-| `public/images/` | Local project artwork |
-| `public/content/posts.json` | Public content snapshot |
-| `scripts/sync-wordpress.mjs` | Local WordPress published-post exporter |
-| `vercel.json` | Vercel build settings |
-| `.github/workflows/ci.yml` | Type checking, unit tests, production build and browser/axe checks |
-
-The homepage uses semantic, prebuilt HTML for SEO and Lit/MDUI for interactive and reusable UI. Bootstrap is grid-only (no Bootstrap JS or general component styles). The gallery theme is deliberately scoped so the portfolio stays charcoal/lime.
-
-## 3. Local WordPress as a private CMS (optional)
-
-Start your site in the Local application. Run the exporter from this repository:
-
-```bash
-pnpm content:sync http://wordpress-ui.local
-```
-
-Replace the URL with your actual Local site domain. Or copy `.env.example` to `.env` and set `WP_URL`.
-
-The script queries the WordPress REST API on your Mac, retrieves published posts across pages, skips password-protected entries, and exports their titles and text into `public/content/posts.json`. It intentionally converts HTML to plain text and excludes images, hyperlinks, drafts, and page templates from the automated export. Review the JSON before publishing it; everything in `public/` is public. For richly formatted content or featured media, add reviewed assets and content explicitly in this repository.
-
-The homepage is already prebuilt from your previous portfolio design, and WordPress can remain offline when Vercel builds or serves the website. No live REST call to Local is made by a visitor. To refresh posts: export again, review, commit, push.
-
-**Security:** Every Vite variable starting with `VITE_` is public. Never put authentication tokens in it, public files, or client JavaScript. This starter does not need API keys or credentials. Do not commit WordPress databases, backups or private uploads.
-
-## 4. Verify
-
-```bash
-pnpm typecheck
-pnpm test
 pnpm build
 pnpm preview
-# In a separate terminal for browser checks:
-pnpm exec playwright install chromium
-pnpm test:e2e
 ```
 
-CI runs these quality checks on GitHub. The automated accessibility check is not a full WCAG compliance audit. Manually verify keyboard navigation, text scaling, mobile layouts and screen reader output.
+## ♿ Accessibility
 
-## 5. Publish a new GitHub repository
+Accessibility is an engineering requirement, not an 
+afterthought.
 
-Do NOT run these inside the WordPress theme folder. Run them inside the extracted `moxiesyntax` directory.
+Development priorities include:
 
-```bash
-git init -b main
-git add .
-git commit -m "chore: scaffold MoxieSyntax portfolio"
-gh repo create moxiesyntax --private --source=. --remote=origin --push
-```
+- Semantic HTML
+- Keyboard navigation
+- Screen reader compatibility
+- Accessible component APIs
+- Focus management
+- Responsive layouts
+- Automated accessibility testing
 
-If you already created the repo, instead use:
+## 🗺️ Roadmap
 
-```bash
-git remote add origin https://github.com/melissaspiegel/moxiesyntax.git
-git push -u origin main
-```
+- [ ] Complete headless WordPress integration
+- [ ] Automate static content generation
+- [ ] Build interactive component documentation
+- [ ] Add Playwright and axe accessibility testing
+- [ ] Publish additional open-source developer tools
+- [ ] Build CPACC and WAS study resources
+- [ ] Add interactive technical tutorials
+- [ ] Establish performance and accessibility benchmarks
 
-Choose public vs private intentionally after reviewing your portfolio, exported content, and contact information. You do not need to commit `dist/` or `node_modules/`.
+## 👩‍💻 Author
 
-## 6. Deploy on Vercel
+**Melissa Spiegel — Software Engineer**
 
-1. Import the new GitHub repository in Vercel (New Project).
-2. Framework: **Vite**. Root directory: repo root. Build: `pnpm build`. Output: `dist`. Install: default pnpm using the lockfile. Select Node 24 or a supported version matching the project's engines.
-3. Deploy and test the *.vercel.app URL. All four pages should work directly, including a reload on each subpage.
-4. Add `moxiesyntax.com` and `www.moxiesyntax.com` under the project's Settings → Domains. Choose your preferred primary domain.
-5. In GoDaddy DNS, replace only the WP Engine A records (both @ and www) with the exact records Vercel displays. Usually an A record for @ and a CNAME for www. Keep GoDaddy NS/SOA, unrelated TXT, email MX and DMARC records. Remove the old WP Engine verification TXT if no longer needed.
-6. Wait for Vercel to show valid configuration and HTTPS. Verify both URLs before canceling your old hosting plan. Keep local WordPress and a tested full backup.
+- Website: https://moxiesyntax.com
+- GitHub: https://github.com/melissaspiegel
+- LinkedIn: https://www.linkedin.com/in/melissaspiegel
+- Medium: https://medium.com/@melissarspiegel
 
-No DNS change, GitHub repository creation, or deployment occurs automatically when you unzip this archive.
+---
+
+<div align="center">
+
+Built with curiosity, caffeine, and a little moxie. ⚡
+
+</div>
