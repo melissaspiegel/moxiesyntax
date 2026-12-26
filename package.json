@@ -1,0 +1,33 @@
+{
+  "name": "moxiesyntax",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "content:sync": "node --env-file-if-exists=.env scripts/sync-wordpress.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "lit": "^3.3.1",
+    "mdui": "^2.1.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^22.19.0",
+    "html-to-text": "^10.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  }
+}
