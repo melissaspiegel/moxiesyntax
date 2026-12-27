@@ -100,7 +100,7 @@ Choose public vs private intentionally after reviewing your portfolio, exported 
 2. Framework: **Vite**. Root directory: repo root. Build: `pnpm build`. Output: `dist`. Install: default pnpm using the lockfile. Select Node 24 or a supported version matching the project's engines.
 3. Deploy and test the *.vercel.app URL. All four pages should work directly, including a reload on each subpage.
 4. Add `moxiesyntax.com` and `www.moxiesyntax.com` under the project's Settings → Domains. Choose your preferred primary domain.
-5. In GoDaddy DNS, replace only the WP Engine A records (both @ and www) with the exact records Vercel displays. Usually an A record for @ and a CNAME for www. Keep GoDaddy NS/SOA, unrelated TXT, email MX and DMARC records. Remove the old WP Engine verification TXT if no longer needed.
+5. Update DNS TXT with domain register verifying ownership of domain 
 6. Wait for Vercel to show valid configuration and HTTPS. Verify both URLs before canceling your old hosting plan. Keep local WordPress and a tested full backup.
 
 No DNS change, GitHub repository creation, or deployment occurs automatically when you unzip this archive.
